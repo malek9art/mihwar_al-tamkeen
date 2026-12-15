@@ -42,3 +42,28 @@ Negative: `people, hands, new text, distorted logo, changing letters, UI, icons,
 | 10–60% | تقدم الكاميرا للشاشة | عبارة قصيرة تظهر وتختفي |
 | 60–70% | الشاشة تملأ الإطار | انتقال إلى الموقع |
 | 70–100% | الشاشة الكحلية ثابتة | أقسام الموقع (من نحن، الخدمات، الإنجازات، تواصل) تظهر داخل الشاشة |
+
+---
+
+## تصحيح النسخة الأولى (قفزة الشاشة)
+المشكلة: في الثانية 3–4 تقريبًا تتلاشى الشاشة الأصلية التي على يمين المكتب، وتظهر شاشة جديدة في المنتصف أمام اسم المكتب. سبب ذلك أن صورة النهاية لم تطابق صورة البداية، فعالج Veo الفرق بمزج (Morph).
+
+الحل: صورة النهاية تُصنع من صورة البداية نفسها، أو يُولَّد الفيديو بصورة البداية فقط.
+
+### صورة النهاية الجديدة (Nano Banana) — ارفع صورة البداية معها
+```
+Using the uploaded image as the exact reference, keep the same office, the same desk and the same monitor in the same position on the right side of the desk.
+Show an extreme close-up, straight-on view of THAT monitor only: its glowing screen fills the entire 16:9 frame edge to edge, perfectly aligned, showing a smooth plain deep navy (#0B1F3A) gradient with a soft warm gold glow in the center.
+Do not add a new monitor, do not move it, no text, no interface, no reflections.
+```
+
+### برمبت الفيديو المعدّل
+```
+One single continuous camera move, no cuts, no dissolves, no morphing. The office, the logo, the desk and the monitor stay exactly the same objects throughout; nothing appears, disappears or changes position.
+0–2s: Wide shot of the executive office; the gold logo on the navy wall glows softly with a gentle light sweep.
+2–6s: The camera dollies forward smoothly and gradually curves to the right, travelling over the marble desk directly toward the existing computer monitor on the right side of the desk. The logo slides naturally out of frame at the top-left as the camera gets closer.
+6–8s: The camera pushes straight into the same monitor until its glowing navy screen fills the entire frame edge to edge, perfectly centered and level.
+Constant smooth speed, physically real camera path, steady, no shake, no rotation, no speed ramps.
+Keep the logo letters unchanged. No people, no new text, no interface on the screen, no flicker.
+```
+Negative: `cross-dissolve, morphing, fading objects, transparent objects, duplicate monitor, new monitor, objects changing position, cuts, jump, distorted logo, changing letters, people, UI, flicker, camera shake`
