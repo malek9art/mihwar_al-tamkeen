@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>محور التمكين | مكتب خدمات عامة</title>
+  <meta name="description" content="محور التمكين — مكتب خدمات عامة يُنجز معاملاتك الحكومية والتجارية بدقة وسرعة: خدمات الأفراد، المنشآت، العمالة، التأشيرات، المرور، التوثيق والترجمة.">
+  <meta name="theme-color" content="#0b1a2b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:title" content="محور التمكين | مكتب خدمات عامة">
+  <meta property="og:description" content="معاملاتك الحكومية والتجارية في محور واحد. ننجزها عنك بدقة وسرعة وسرية.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preload" as="image" href="assets/frames/f_001.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <!-- ========== Header ========== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="محور التمكين — الصفحة الرئيسية">
+        <img src="assets/img/emblem.webp" alt="" width="40" height="40">
+        <span class="brand-text">
+          <strong>محور التمكين</strong>
+          <small>مكتب خدمات عامة</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
+        <a href="#about">من نحن</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#process">كيف نعمل</a>
+        <a href="#why">لماذا نحن</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="#contact" class="nav-cta-mobile">تواصل معنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-gold btn-sm">اطلب خدمتك</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== Scroll-driven intro (office → screen) ========== -->
+    <section class="intro" id="top" aria-label="مقدمة">
+      <div class="stage">
+        <canvas id="introCanvas" aria-hidden="true"></canvas>
+        <div class="stage-shade" id="stageShade" aria-hidden="true"></div>
+        <div class="load-bar" aria-hidden="true"><span id="loadBar"></span></div>
+
+        <!-- Phase 1: welcome -->
+        <div class="intro-caption" id="introCaption">
+          <p class="intro-sub">مكتب خدمات عامة · معاملاتك في أيدٍ أمينة</p>
+          <div class="scroll-hint" aria-hidden="true">
+            <span>مرّر للأسفل</span>
+            <i></i>
+          </div>
+        </div>
+
+        <!-- Phase 2: message while camera moves -->
+        <div class="intro-message" id="introMessage" aria-hidden="true">
+          <p class="eyebrow">من أول خطوة… حتى إنجاز المعاملة</p>
+          <p class="intro-message-title">نختصر عليك<br>المراجعات والانتظار</p>
+        </div>
+
+        <!-- Phase 3: inside the screen -->
+        <div class="screen-ui" id="screenUI">
+          <div class="screen-glare" aria-hidden="true"></div>
+          <div class="screen-content">
+            <img class="screen-emblem" src="assets/img/emblem.webp" alt="" width="84" height="84">
+            <p class="eyebrow">محور التمكين · مكتب خدمات عامة</p>
+            <h1 class="screen-title">معاملاتك الحكومية والتجارية<br><span class="gold-text">في محور واحد</span></h1>
+            <p class="screen-sub">نُنجز معاملاتك عنك بدقة وسرعة وسرية تامة، ونطلعك على كل مرحلة حتى تستلمها مكتملة.</p>
+            <div class="screen-actions">
+              <a href="#contact" class="btn btn-gold">اطلب خدمتك الآن</a>
+              <a href="#services" class="btn btn-ghost">استعرض الخدمات</a>
+            </div>
+            <ul class="screen-chips" aria-label="أبرز الخدمات">
+              <li>الأفراد والجوازات</li>
+              <li>المنشآت والسجلات</li>
+              <li>العمالة</li>
+              <li>التأشيرات</li>
+              <li>المرور</li>
+              <li>التوثيق والترجمة</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== About ========== -->
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-text reveal">
+          <p class="section-eyebrow">من نحن</p>
+          <h2 class="section-title">شريكك الموثوق في<br>إنجاز المعاملات</h2>
+          <p class="lead">محور التمكين مكتب خدمات عامة يتولّى عنك معاملاتك لدى الجهات الحكومية والخاصة، من تجهيز المستندات وتقديم الطلبات حتى المتابعة والاستلام.</p>
+          <p>نؤمن أن وقتك أثمن من أن يضيع في الانتظار والمراجعات المتكررة. لذلك نعمل بإجراءات واضحة، وفريق يعرف تفاصيل الأنظمة والمتطلبات، وتواصل مستمر يجعلك مطمئنًا على معاملتك في كل خطوة.</p>
+          <a href="#services" class="link-arrow">تعرّف على خدماتنا</a>
+        </div>
+        <div class="about-cards">
+          <article class="value-card reveal">
+            <span class="value-num">٠١</span>
+            <h3>رؤيتنا</h3>
+            <p>أن نكون الخيار الأول للأفراد والمنشآت في إنجاز المعاملات بسهولة واحترافية.</p>
+          </article>
+          <article class="value-card reveal">
+            <span class="value-num">٠٢</span>
+            <h3>رسالتنا</h3>
+            <p>تمكين عملائنا من إنجاز معاملاتهم بأقل جهد ووقت، عبر خدمة دقيقة وشفافة وموثوقة.</p>
+          </article>
+          <article class="value-card reveal">
+            <span class="value-num">٠٣</span>
+            <h3>قيمنا</h3>
+            <p>الأمانة، والسرية، والدقة، والالتزام بالمواعيد، والوضوح في كل تعامل.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Services ========== -->
+    <section class="section services" id="services">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-eyebrow">خدماتنا</p>
+          <h2 class="section-title">كل ما تحتاجه من خدمات<br>تحت سقف واحد</h2>
+          <p class="section-desc">اختر الخدمة التي تحتاجها، وسنتواصل معك لتوضيح المتطلبات والمدة المتوقعة قبل البدء.</p>
+        </header>
+
+        <div class="services-grid" id="servicesGrid"><!-- rendered by main.js --></div>
+      </div>
+    </section>
+
+    <!-- ========== Process ========== -->
+    <section class="section process" id="process">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-eyebrow">كيف نعمل</p>
+          <h2 class="section-title">أربع خطوات بسيطة<br>وتستلم معاملتك</h2>
+        </header>
+
+        <ol class="steps" id="steps">
+          <li class="step reveal">
+            <span class="step-num">١</span>
+            <h3>تواصل معنا</h3>
+            <p>اختر الخدمة وأرسل طلبك عبر النموذج أو واتساب أو بزيارة المكتب.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">٢</span>
+            <h3>نحدد المتطلبات</h3>
+            <p>نوضّح لك المستندات المطلوبة والرسوم والمدة المتوقعة قبل البدء.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">٣</span>
+            <h3>ننجز ونتابع</h3>
+            <p>نقدّم الطلب لدى الجهة المختصة ونتابعه، ونطلعك على كل مستجد.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">٤</span>
+            <h3>تستلم معاملتك</h3>
+            <p>نسلّمك المعاملة مكتملة، مع حفظ مستنداتك بسرية تامة.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== Why us ========== -->
+    <section class="section why" id="why">
+      <div class="container why-grid">
+        <header class="section-head why-head reveal">
+          <p class="section-eyebrow">لماذا محور التمكين</p>
+          <h2 class="section-title">خدمة تُشعرك<br>بالاطمئنان</h2>
+          <p class="section-desc">نهتم بالتفاصيل الصغيرة التي تصنع فرقًا كبيرًا في تجربتك.</p>
+          <a href="#contact" class="btn btn-gold">ابدأ معاملتك</a>
+        </header>
+
+        <div class="features">
+          <article class="feature reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+            <h3>إنجاز سريع</h3>
+            <p>إجراءات مرتبة تختصر الوقت وتجنّبك المراجعات المتكررة.</p>
+          </article>
+          <article class="feature reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <h3>سرية تامة</h3>
+            <p>بياناتك ومستنداتك محفوظة ولا تُستخدم إلا لإنجاز معاملتك.</p>
+          </article>
+          <article class="feature reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h6M9 14h4"/></svg>
+            <h3>متابعة مستمرة</h3>
+            <p>نطلعك على حالة معاملتك في كل مرحلة دون أن تسأل.</p>
+          </article>
+          <article class="feature reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            <h3>أسعار واضحة</h3>
+            <p>تعرف التكلفة قبل البدء، بلا رسوم مخفية أو مفاجآت.</p>
+          </article>
+          <article class="feature reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <h3>خبرة بالإجراءات</h3>
+            <p>فريق يعرف متطلبات الجهات وتحديثات الأنظمة أولًا بأول.</p>
+          </article>
+          <article class="feature reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+            <h3>خدمة شاملة</h3>
+            <p>الأفراد والمنشآت والعمالة في مكان واحد ومع جهة واحدة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="section faq" id="faq">
+      <div class="container faq-inner">
+        <header class="section-head reveal">
+          <p class="section-eyebrow">الأسئلة الشائعة</p>
+          <h2 class="section-title">إجابات سريعة</h2>
+        </header>
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>ما المستندات المطلوبة لمعاملتي؟</summary>
+            <p>تختلف المستندات حسب نوع الخدمة والجهة المختصة. بعد استلام طلبك نرسل لك قائمة واضحة بالمستندات المطلوبة قبل البدء.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>كم تستغرق المعاملة؟</summary>
+            <p>تعتمد المدة على نوع المعاملة وإجراءات الجهة المختصة. نخبرك بالمدة المتوقعة عند استلام الطلب، ونطلعك على أي تغيير أولًا بأول.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>هل يمكن إنجاز المعاملة دون الحضور إلى المكتب؟</summary>
+            <p>نعم، كثير من الخدمات يمكن إنجازها بإرسال المستندات إلكترونيًا والتواصل عبر واتساب أو الهاتف، ونوضح لك إن كانت خدمتك تتطلب حضورًا.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>كيف أعرف حالة معاملتي؟</summary>
+            <p>نتواصل معك عند كل مرحلة مهمة، ويمكنك في أي وقت الاستفسار عن حالة معاملتك عبر واتساب أو الهاتف.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>كيف تُحسب رسوم الخدمة؟</summary>
+            <p>نوضح لك قبل البدء رسوم الجهة الحكومية (إن وجدت) وأتعاب الخدمة بشكل منفصل وواضح، دون أي رسوم مخفية.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Contact ========== -->
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <p class="section-eyebrow">تواصل معنا</p>
+          <h2 class="section-title">ابدأ معاملتك<br>اليوم</h2>
+          <p class="section-desc">أرسل طلبك وسنعاود التواصل معك في أقرب وقت لتوضيح المتطلبات.</p>
+
+          <ul class="contact-list">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+              <div><small>الهاتف</small><a data-config="phone" href="#">—</a></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
+              <div><small>واتساب</small><a data-config="whatsapp" href="#" target="_blank" rel="noopener">—</a></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <div><small>البريد الإلكتروني</small><a data-config="email" href="#">—</a></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              <div><small>العنوان</small><a data-config="address" href="#" target="_blank" rel="noopener">—</a></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div><small>ساعات العمل</small><span data-config="hours">—</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <h3>اطلب خدمتك</h3>
+          <p class="form-note">سيُفتح واتساب برسالة جاهزة تحتوي على بيانات طلبك.</p>
+          <div class="field">
+            <label for="fName">الاسم الكامل</label>
+            <input id="fName" name="name" type="text" autocomplete="name" required placeholder="اكتب اسمك">
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="fPhone">رقم الجوال</label>
+            <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required placeholder="05xxxxxxxx">
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="fService">الخدمة المطلوبة</label>
+            <select id="fService" name="service" required>
+              <option value="">اختر الخدمة</option>
+            </select>
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="fMsg">تفاصيل الطلب <span class="optional">(اختياري)</span></label>
+            <textarea id="fMsg" name="message" rows="4" placeholder="اكتب أي تفاصيل تساعدنا على خدمتك"></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold btn-block">إرسال الطلب عبر واتساب</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== Footer ========== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/img/emblem.webp" alt="" width="48" height="48">
+        <div>
+          <strong>محور التمكين</strong>
+          <p>مكتب خدمات عامة — معاملاتك في محور واحد.</p>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="روابط التذييل">
+        <a href="#about">من نحن</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#process">كيف نعمل</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+      <p class="copyright">© <span id="year"></span> محور التمكين. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg>
+  </a>
+
+  <noscript>
+    <style>.intro{height:auto}.stage{position:relative}.screen-ui{opacity:1;visibility:visible}.reveal{opacity:1;transform:none}</style>
+  </noscript>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
