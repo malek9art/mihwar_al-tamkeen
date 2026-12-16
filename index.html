@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>محور التمكين | مكتب خدمات عامة</title>
+  <meta name="description" content="محور التمكين — مكتب خدمات عامة يُنجز معاملاتك الحكومية والتجارية بدقة وسرعة: خدمات الأفراد، المنشآت، العمالة، التأشيرات، المرور، التوثيق والترجمة.">
+  <meta name="theme-color" content="#021a36">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:title" content="محور التمكين | مكتب خدمات عامة">
+  <meta property="og:description" content="معاملاتك الحكومية والتجارية في محور واحد. ننجزها عنك بدقة وسرعة وسرية.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/frames/f_001.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- خط احتياطي يُستخدم إلى أن تُضاف ملفات خط ثمانية المرخّصة -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <!-- ========== Header ========== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="محور التمكين — الصفحة الرئيسية">
+        <span class="logo-badge"><img src="assets/img/logo-emblem.webp" alt="" width="246" height="256"></span>
+        <span class="brand-text">
+          <strong>محور التمكين</strong>
+          <small>مكتب خدمات عامة</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
+        <a href="#about">من نحن</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#process">كيف نعمل</a>
+        <a href="#why">لماذا نحن</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="#contact" class="nav-cta-mobile">تواصل معنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-accent btn-sm">اطلب خدمتك</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== Scroll-driven intro (office → screen) ========== -->
+    <section class="intro" id="top" aria-label="مقدمة">
+      <div class="stage">
+        <canvas id="introCanvas" aria-hidden="true"></canvas>
+        <div class="stage-shade" id="stageShade" aria-hidden="true"></div>
+        <div class="load-bar" aria-hidden="true"><span id="loadBar"></span></div>
+
+        <!-- Phase 1: welcome -->
+        <div class="intro-caption" id="introCaption">
+          <p class="intro-sub" data-c="intro.caption"></p>
+          <div class="scroll-hint" aria-hidden="true">
+            <span>مرّر للأسفل</span>
+            <i></i>
+          </div>
+        </div>
+
+        <!-- Phase 2: message while camera moves -->
+        <div class="intro-message" id="introMessage" aria-hidden="true">
+          <p class="eyebrow" data-c="intro.messageEyebrow"></p>
+          <p class="intro-message-title" data-c="intro.messageTitle"></p>
+        </div>
+
+        <!-- Phase 3: inside the screen -->
+        <div class="screen-ui" id="screenUI">
+          <div class="screen-glare" aria-hidden="true"></div>
+          <div class="screen-content">
+            <span class="logo-badge logo-badge-lg"><img src="assets/img/logo-emblem.webp" alt="شعار محور التمكين" width="246" height="256"></span>
+            <p class="eyebrow" data-c="hero.eyebrow"></p>
+            <h1 class="screen-title"><span data-c="hero.title"></span><br><span class="accent-text" data-c="hero.titleAccent"></span></h1>
+            <p class="screen-sub" data-c="hero.sub"></p>
+            <div class="screen-actions">
+              <a href="#contact" class="btn btn-accent" data-c="hero.ctaPrimary"></a>
+              <a href="#services" class="btn btn-ghost" data-c="hero.ctaSecondary"></a>
+            </div>
+            <ul class="screen-chips" id="heroChips" aria-label="أبرز الخدمات"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== About ========== -->
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-text reveal">
+          <p class="section-eyebrow" data-c="about.eyebrow"></p>
+          <h2 class="section-title" data-c="about.title"></h2>
+          <p class="lead" data-c="about.lead"></p>
+          <p data-c="about.body"></p>
+          <a href="#services" class="link-arrow">تعرّف على خدماتنا</a>
+        </div>
+        <div class="about-side">
+          <div class="logo-plate reveal">
+            <img src="assets/img/logo-full.webp" alt="شعار محور التمكين" width="720" height="574" loading="lazy">
+          </div>
+          <div class="about-cards" id="aboutCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Services ========== -->
+    <section class="section services" id="services">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-eyebrow" data-c="services.eyebrow"></p>
+          <h2 class="section-title" data-c="services.title"></h2>
+          <p class="section-desc" data-c="services.desc"></p>
+        </header>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ========== Process ========== -->
+    <section class="section process" id="process">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-eyebrow" data-c="process.eyebrow"></p>
+          <h2 class="section-title" data-c="process.title"></h2>
+        </header>
+        <ol class="steps" id="steps"></ol>
+      </div>
+    </section>
+
+    <!-- ========== Why us ========== -->
+    <section class="section why" id="why">
+      <div class="container why-grid">
+        <header class="section-head why-head reveal">
+          <p class="section-eyebrow" data-c="why.eyebrow"></p>
+          <h2 class="section-title" data-c="why.title"></h2>
+          <p class="section-desc" data-c="why.desc"></p>
+          <a href="#contact" class="btn btn-accent" data-c="why.cta"></a>
+        </header>
+        <div class="features" id="features"></div>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="section faq" id="faq">
+      <div class="container faq-inner">
+        <header class="section-head reveal">
+          <p class="section-eyebrow" data-c="faq.eyebrow"></p>
+          <h2 class="section-title" data-c="faq.title"></h2>
+        </header>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ========== Contact ========== -->
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <p class="section-eyebrow" data-c="contactSection.eyebrow"></p>
+          <h2 class="section-title" data-c="contactSection.title"></h2>
+          <p class="section-desc" data-c="contactSection.desc"></p>
+
+          <ul class="contact-list">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+              <div><small>الهاتف</small><a data-contact="phone" href="#" dir="ltr">—</a></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
+              <div><small>واتساب</small><a data-contact="whatsapp" href="#" target="_blank" rel="noopener" dir="ltr">—</a></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <div><small>البريد الإلكتروني</small><a data-contact="email" href="#">—</a></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              <div><small>العنوان</small><a data-contact="address" href="#" target="_blank" rel="noopener">—</a></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div><small>ساعات العمل</small><span data-contact="hours">—</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <h3 data-c="contactSection.formTitle"></h3>
+          <p class="form-note" data-c="contactSection.formNote"></p>
+          <div class="field">
+            <label for="fName">الاسم الكامل</label>
+            <input id="fName" name="name" type="text" autocomplete="name" required placeholder="اكتب اسمك">
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="fPhone">رقم الجوال</label>
+            <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required placeholder="05xxxxxxxx">
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="fService">الخدمة المطلوبة</label>
+            <select id="fService" name="service" required>
+              <option value="">اختر الخدمة</option>
+            </select>
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="fMsg">تفاصيل الطلب <span class="optional">(اختياري)</span></label>
+            <textarea id="fMsg" name="message" rows="4" placeholder="اكتب أي تفاصيل تساعدنا على خدمتك"></textarea>
+          </div>
+          <button type="submit" class="btn btn-accent btn-block">إرسال الطلب عبر واتساب</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== Footer ========== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo-plate logo-plate-sm">
+          <img src="assets/img/logo-full.webp" alt="شعار محور التمكين" width="720" height="574" loading="lazy">
+        </div>
+        <p data-c="footer.tagline"></p>
+      </div>
+      <nav class="footer-nav" aria-label="روابط التذييل">
+        <a href="#about">من نحن</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#process">كيف نعمل</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+      <p class="copyright">© <span id="year"></span> محور التمكين. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg>
+  </a>
+
+  <noscript>
+    <style>.intro{height:auto}.stage{position:relative}.screen-ui{opacity:1;visibility:visible}.reveal{opacity:1;transform:none}</style>
+  </noscript>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

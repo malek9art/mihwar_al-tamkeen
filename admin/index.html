@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>لوحة التحكم | محور التمكين</title>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- ========== Login ========== -->
+  <section class="auth" id="authView" hidden>
+    <form class="auth-card" id="loginForm" novalidate>
+      <img class="auth-logo" src="../assets/img/logo-full.webp" alt="محور التمكين" width="720" height="574">
+      <h1>لوحة التحكم</h1>
+      <p class="muted">سجّل الدخول لتعديل محتوى الموقع.</p>
+      <label class="fld">
+        <span>البريد الإلكتروني</span>
+        <input type="email" name="email" autocomplete="username" dir="ltr" required>
+      </label>
+      <label class="fld">
+        <span>كلمة المرور <small class="hint">— أو رمز الدخول الأول</small></span>
+        <input type="password" name="password" autocomplete="current-password" dir="ltr" required>
+      </label>
+      <p class="form-msg" id="loginMsg" role="alert"></p>
+      <button class="btn btn-primary btn-block" type="submit">تسجيل الدخول</button>
+      <a class="back-link" href="../">العودة إلى الموقع</a>
+    </form>
+  </section>
+
+  <!-- ========== First login: create password ========== -->
+  <section class="auth" id="passwordView" hidden>
+    <form class="auth-card" id="passwordForm" novalidate>
+      <img class="auth-logo" src="../assets/img/logo-full.webp" alt="محور التمكين" width="720" height="574">
+      <h1>أنشئ كلمة المرور</h1>
+      <p class="muted">هذا أول دخول لك بالحساب <strong id="pwEmail" dir="ltr"></strong>. أنشئ كلمة مرور لتستخدمها بدل رمز الدخول الأول، الذي سيتوقف عن العمل بعد ذلك.</p>
+      <label class="fld">
+        <span>كلمة المرور الجديدة <small class="hint">— 8 أحرف على الأقل</small></span>
+        <input type="password" id="newPassword" name="password" autocomplete="new-password" dir="ltr" required minlength="8">
+      </label>
+      <label class="fld">
+        <span>تأكيد كلمة المرور</span>
+        <input type="password" name="confirm" autocomplete="new-password" dir="ltr" required minlength="8">
+      </label>
+      <p class="form-msg" id="passwordMsg" role="alert"></p>
+      <button class="btn btn-primary btn-block" type="submit">حفظ كلمة المرور والمتابعة</button>
+      <button class="link-btn" id="pwLogout" type="button">تسجيل الخروج</button>
+    </form>
+  </section>
+
+  <!-- ========== Setup notice ========== -->
+  <section class="auth" id="setupView" hidden>
+    <div class="auth-card">
+      <img class="auth-logo" src="../assets/img/logo-full.webp" alt="محور التمكين" width="720" height="574">
+      <h1>لوحة التحكم غير مربوطة بعد</h1>
+      <p class="muted">لم تُضف بيانات قاعدة البيانات (Supabase) في الملف <code dir="ltr">assets/js/config.js</code>.</p>
+      <p class="muted">يمكنك مع ذلك تعديل المحتوى الآن وتنزيله كملف، ثم ربط اللوحة لاحقًا.</p>
+      <button class="btn btn-primary btn-block" id="offlineBtn" type="button">فتح المحرر بدون قاعدة بيانات</button>
+      <a class="back-link" href="../">العودة إلى الموقع</a>
+    </div>
+  </section>
+
+  <!-- ========== Editor ========== -->
+  <div class="app" id="appView" hidden>
+    <aside class="sidebar">
+      <div class="side-brand">
+        <span class="badge"><img src="../assets/img/logo-emblem.webp" alt="" width="246" height="256"></span>
+        <div>
+          <strong>محور التمكين</strong>
+          <small>لوحة التحكم</small>
+        </div>
+      </div>
+      <nav class="side-nav" id="sideNav" aria-label="أقسام المحتوى"></nav>
+      <div class="side-foot">
+        <span class="user" id="userEmail"></span>
+        <button class="link-btn" id="logoutBtn" type="button">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="sectionTitle">—</h1>
+          <p class="muted" id="sectionDesc"></p>
+        </div>
+        <div class="top-actions">
+          <a class="btn btn-ghost" href="../" target="_blank" rel="noopener">عرض الموقع</a>
+          <button class="btn btn-primary" id="saveBtn" type="button" disabled>حفظ التغييرات</button>
+        </div>
+      </header>
+
+      <div class="status-bar" id="statusBar" role="status" aria-live="polite"></div>
+      <div class="editor" id="editor"></div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/supabase.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/content.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+/* ==========================================================
+   خط ثمانية (Thmanyah Sans) — الأوزان: 300 · 400 · 500 · 700 · 900
+
+   ترخيص خط ثمانية لا يسمح باستضافة ملفاته على موقع دون ترخيص من ثمانية.
+   بعد الحصول على الترخيص وملفات الويب (woff2):
+     1) ضع الملفات في assets/fonts/
+     2) احذف علامة التعليق /* */ عن سطور url() أدناه.
+   إلى ذلك الحين يظهر الخط لمن لديه الخط مثبتًا على جهازه،
+   وإلا يُستخدم البديل المحدد في style.css.
+   ========================================================== */
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  font-weight: 300;
+  font-display: swap;
+  src: local("Thmanyah Sans Light"), local("ThmanyahSans-Light")
+    /* , url("../fonts/thmanyah-sans-Light.woff2") format("woff2") */;
+}
+@font-face {
+  font-family: "Thmanyah Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: local("Thmanyah Sans Regular"), local("Thmanyah Sans"), local("ThmanyahSans-Regular")
+    /* , url("../fonts/thmanyah-sans-Regular.woff2") format("woff2") */;
+}
+@font-face {
+  font-family: "Thmanyah Sans";
+  font-weight: 500;
+  font-display: swap;
+  src: local("Thmanyah Sans Medium"), local("ThmanyahSans-Medium")
+    /* , url("../fonts/thmanyah-sans-Medium.woff2") format("woff2") */;
+}
+@font-face {
+  font-family: "Thmanyah Sans";
+  font-weight: 700;
+  font-display: swap;
+  src: local("Thmanyah Sans Bold"), local("ThmanyahSans-Bold")
+    /* , url("../fonts/thmanyah-sans-Bold.woff2") format("woff2") */;
+}
+@font-face {
+  font-family: "Thmanyah Sans";
+  font-weight: 900;
+  font-display: swap;
+  src: local("Thmanyah Sans Black"), local("ThmanyahSans-Black")
+    /* , url("../fonts/thmanyah-sans-Black.woff2") format("woff2") */;
+}
