@@ -232,7 +232,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  background: #062544 url("../frames/f_001.webp") center / cover no-repeat;
+  background: #0b1a2c url("../frames/f_001.webp") center / cover no-repeat;
 }
 .stage.is-ready { background-image: none; }
 #introCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -466,7 +466,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .about {
   background:
     radial-gradient(ellipse 50% 60% at 85% 0%, rgba(2, 181, 173, 0.08), transparent 70%),
-    linear-gradient(to bottom, #062544 0%, var(--navy-900) 260px);
+    linear-gradient(to bottom, #081830 0%, var(--navy-900) 260px);
   border-top: 0;
 }
 .about-grid {

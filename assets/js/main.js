@@ -239,9 +239,9 @@ function initIntro() {
   // Horizontal focal point for cover-cropping on narrow (portrait) screens:
   // keeps the logo, then the monitor, in view.
   const focusX = (t) => {
-    if (t < 0.4) return 0.42;
-    if (t < 0.75) return lerp(0.42, 0.6, smooth(0.4, 0.75, t));
-    return lerp(0.6, 0.5, smooth(0.75, 1, t));
+    if (t < 0.3) return 0.44;
+    if (t < 0.62) return lerp(0.44, 0.64, smooth(0.3, 0.62, t));
+    return lerp(0.64, 0.5, smooth(0.62, 0.85, t));
   };
 
   const resize = () => {
