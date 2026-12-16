@@ -42,7 +42,7 @@ async function fetchRemoteContent() {
   const { SUPABASE_URL, SUPABASE_KEY } = window.SITE_CONFIG || {};
   if (!SUPABASE_URL || !SUPABASE_KEY) return null;
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/site_content?id=eq.1&select=data,updated_at`, {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/mihwar_site_content?id=eq.1&select=data,updated_at`, {
       headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
       cache: "no-store",
     });

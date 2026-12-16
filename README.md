@@ -18,7 +18,7 @@ python3 -m http.server 8000
 1. أنشئ مشروعًا في Supabase، وشغّل الملف `supabase/schema.sql` في SQL Editor.
 2. من Authentication → Users أنشئ حساب المشرف (بريد وكلمة مرور)، ثم شغّل:
    ```sql
-   insert into public.admins (user_id) select id from auth.users where email = 'بريد المشرف';
+   insert into public.mihwar_admins (user_id) select id from auth.users where email = 'بريد المشرف';
    ```
 3. ضع رابط المشروع والمفتاح العام (publishable / anon) في `assets/js/config.js`.
 4. ادخل `/admin` واضغط «حفظ التغييرات» مرة واحدة لاعتماد المحتوى.

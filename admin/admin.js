@@ -1,6 +1,6 @@
 /* ==========================================================
    لوحة التحكم — محور التمكين
-   تحفظ محتوى الموقع كاملًا (JSON) في جدول site_content على Supabase.
+   تحفظ محتوى الموقع كاملًا (JSON) في جدول mihwar_site_content على Supabase.
    ========================================================== */
 (() => {
   "use strict";
@@ -412,7 +412,7 @@
     const btn = $("#saveBtn");
     btn.disabled = true;
     btn.textContent = "جارٍ الحفظ…";
-    const { data: row, error } = await sb.from("site_content")
+    const { data: row, error } = await sb.from("mihwar_site_content")
       .upsert({ id: 1, data }, { onConflict: "id" })
       .select("updated_at")
       .single();
@@ -427,7 +427,7 @@
   }
 
   async function loadContent() {
-    const { data: row, error } = await sb.from("site_content").select("data, updated_at").eq("id", 1).maybeSingle();
+    const { data: row, error } = await sb.from("mihwar_site_content").select("data, updated_at").eq("id", 1).maybeSingle();
     if (error) { toast("تعذّر تحميل المحتوى", "error"); return; }
     data = merge(DEFAULTS, row?.data);
     savedSnapshot = row ? JSON.stringify(data) : "";
@@ -451,7 +451,7 @@
   }
 
   async function checkAdmin(u) {
-    const { data: row, error } = await sb.from("admins").select("user_id").eq("user_id", u.id).maybeSingle();
+    const { data: row, error } = await sb.from("mihwar_admins").select("user_id").eq("user_id", u.id).maybeSingle();
     return !error && Boolean(row);
   }
 

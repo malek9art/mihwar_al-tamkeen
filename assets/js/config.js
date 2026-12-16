@@ -4,6 +4,6 @@
    المفتاح هنا هو المفتاح العام (publishable/anon) وآمن للنشر.
    ========================================================== */
 window.SITE_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_KEY: "",
+  SUPABASE_URL: "https://ayvvvquzovqbdrelvidx.supabase.co",
+  SUPABASE_KEY: "sb_publishable_raeJ3xmMnsPHsfFvJe7S_Q_3MvWVPz3",
 };
