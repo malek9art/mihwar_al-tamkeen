@@ -24,12 +24,32 @@
         <input type="email" name="email" autocomplete="username" dir="ltr" required>
       </label>
       <label class="fld">
-        <span>كلمة المرور</span>
+        <span>كلمة المرور <small class="hint">— أو رمز الدخول الأول</small></span>
         <input type="password" name="password" autocomplete="current-password" dir="ltr" required>
       </label>
       <p class="form-msg" id="loginMsg" role="alert"></p>
       <button class="btn btn-primary btn-block" type="submit">تسجيل الدخول</button>
       <a class="back-link" href="../">العودة إلى الموقع</a>
+    </form>
+  </section>
+
+  <!-- ========== First login: create password ========== -->
+  <section class="auth" id="passwordView" hidden>
+    <form class="auth-card" id="passwordForm" novalidate>
+      <img class="auth-logo" src="../assets/img/logo-full.webp" alt="محور التمكين" width="720" height="574">
+      <h1>أنشئ كلمة المرور</h1>
+      <p class="muted">هذا أول دخول لك بالحساب <strong id="pwEmail" dir="ltr"></strong>. أنشئ كلمة مرور لتستخدمها بدل رمز الدخول الأول، الذي سيتوقف عن العمل بعد ذلك.</p>
+      <label class="fld">
+        <span>كلمة المرور الجديدة <small class="hint">— 8 أحرف على الأقل</small></span>
+        <input type="password" id="newPassword" name="password" autocomplete="new-password" dir="ltr" required minlength="8">
+      </label>
+      <label class="fld">
+        <span>تأكيد كلمة المرور</span>
+        <input type="password" name="confirm" autocomplete="new-password" dir="ltr" required minlength="8">
+      </label>
+      <p class="form-msg" id="passwordMsg" role="alert"></p>
+      <button class="btn btn-primary btn-block" type="submit">حفظ كلمة المرور والمتابعة</button>
+      <button class="link-btn" id="pwLogout" type="button">تسجيل الخروج</button>
     </form>
   </section>
 

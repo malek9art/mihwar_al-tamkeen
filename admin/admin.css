@@ -2,10 +2,10 @@
    لوحة التحكم — محور التمكين (ألوان الشعار: كحلي + فيروزي)
    ========================================================== */
 :root {
-  --navy: #0a2f55;
-  --navy-2: #0f3f70;
-  --teal: #12b3a6;
-  --teal-2: #0e968b;
+  --navy: #032a51;
+  --navy-2: #04477a;
+  --teal: #02b5ad;
+  --teal-2: #036e6c;
   --bg: #f3f6f9;
   --card: #ffffff;
   --line: #e1e8ef;
@@ -82,7 +82,7 @@ code { background: #eef2f6; padding: 1px 6px; border-radius: 6px; font-size: 13p
   place-items: center;
   padding: 24px;
   background:
-    radial-gradient(ellipse 60% 50% at 80% 0%, rgba(18, 179, 166, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 80% 0%, rgba(2, 181, 173, 0.14), transparent 70%),
     radial-gradient(ellipse 60% 50% at 0% 100%, rgba(10, 47, 85, 0.12), transparent 70%),
     var(--bg);
 }
@@ -123,7 +123,7 @@ code { background: #eef2f6; padding: 1px 6px; border-radius: 6px; font-size: 13p
 .fld input:focus, .fld textarea:focus, .fld select:focus {
   outline: none;
   border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(18, 179, 166, 0.16);
+  box-shadow: 0 0 0 3px rgba(2, 181, 173, 0.16);
 }
 .fld input[dir="ltr"] { text-align: right; }
 
@@ -137,7 +137,7 @@ code { background: #eef2f6; padding: 1px 6px; border-radius: 6px; font-size: 13p
   flex-direction: column;
   gap: 18px;
   padding: 22px 16px;
-  background: linear-gradient(180deg, #0b2f55, #082340);
+  background: linear-gradient(180deg, #032a51, #011d3f);
   color: #fff;
 }
 .side-brand { display: flex; align-items: center; gap: 12px; padding: 0 6px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
@@ -162,7 +162,7 @@ code { background: #eef2f6; padding: 1px 6px; border-radius: 6px; font-size: 13p
   transition: background 0.2s, color 0.2s;
 }
 .side-nav button:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
-.side-nav button.active { background: rgba(18, 179, 166, 0.18); color: #fff; box-shadow: inset -3px 0 0 var(--teal); }
+.side-nav button.active { background: rgba(2, 181, 173, 0.18); color: #fff; box-shadow: inset -3px 0 0 var(--teal); }
 .side-nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 .side-foot { margin-top: auto; display: grid; gap: 6px; padding: 12px 6px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 13.5px; }
 .side-foot .user { color: rgba(255, 255, 255, 0.6); word-break: break-all; }
@@ -220,7 +220,7 @@ code { background: #eef2f6; padding: 1px 6px; border-radius: 6px; font-size: 13p
   border-radius: 8px;
   display: grid;
   place-items: center;
-  background: rgba(18, 179, 166, 0.12);
+  background: rgba(2, 181, 173, 0.12);
   color: var(--teal-2);
   font-weight: 700;
   font-size: 13px;
@@ -253,7 +253,7 @@ code { background: #eef2f6; padding: 1px 6px; border-radius: 6px; font-size: 13p
   color: var(--navy);
 }
 .icon-pick button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.icon-pick button[aria-pressed="true"] { border-color: var(--teal); background: rgba(18, 179, 166, 0.1); color: var(--teal-2); box-shadow: 0 0 0 2px rgba(18, 179, 166, 0.2); }
+.icon-pick button[aria-pressed="true"] { border-color: var(--teal); background: rgba(2, 181, 173, 0.1); color: var(--teal-2); box-shadow: 0 0 0 2px rgba(2, 181, 173, 0.2); }
 
 /* Toast */
 .toast {

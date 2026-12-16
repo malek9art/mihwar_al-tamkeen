@@ -82,3 +82,21 @@ grant select on public.mihwar_admins to authenticated;
 -- insert into public.mihwar_admins (user_id)
 --   select id from auth.users where email = 'admin@example.com';
 -- ----------------------------------------------------------
+
+-- ==========================================================
+-- أول دخول: المشرف يدخل برمز مؤقت ثم يُجبر على إنشاء كلمة مرور
+-- ==========================================================
+alter table public.mihwar_admins
+  add column if not exists must_set_password boolean not null default true;
+
+create or replace function public.mihwar_password_set()
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  update public.mihwar_admins set must_set_password = false where user_id = (select auth.uid());
+$$;
+
+revoke all on function public.mihwar_password_set() from public, anon;
+grant execute on function public.mihwar_password_set() to authenticated;

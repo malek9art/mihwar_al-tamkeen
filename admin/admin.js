@@ -66,7 +66,7 @@
         { title: "داخل الشاشة", fields: [
           T("hero.eyebrow", "السطر الصغير أعلى العنوان"),
           T("hero.title", "العنوان الرئيسي"),
-          T("hero.titleAccent", "الجزء الذهبي من العنوان"),
+          T("hero.titleAccent", "الجزء الملوّن من العنوان"),
           A("hero.sub", "الوصف"),
           T("hero.ctaPrimary", "نص الزر الأساسي"),
           T("hero.ctaSecondary", "نص الزر الثاني"),
@@ -437,7 +437,7 @@
 
   /* ---------- Views ---------- */
   function show(view) {
-    for (const id of ["authView", "setupView", "appView"]) $(`#${id}`).hidden = id !== view;
+    for (const id of ["authView", "setupView", "passwordView", "appView"]) $(`#${id}`).hidden = id !== view;
   }
 
   async function enterApp() {
@@ -450,9 +450,49 @@
     renderSection();
   }
 
+  /* returns null (not an admin) or the admin row { user_id, must_set_password } */
   async function checkAdmin(u) {
-    const { data: row, error } = await sb.from("mihwar_admins").select("user_id").eq("user_id", u.id).maybeSingle();
-    return !error && Boolean(row);
+    const { data: row, error } = await sb.from("mihwar_admins").select("user_id, must_set_password").eq("user_id", u.id).maybeSingle();
+    return error ? null : row;
+  }
+
+  /* After the first login (with the one-time code) the admin must create a password */
+  function afterLogin(admin) {
+    if (admin.must_set_password) {
+      show("passwordView");
+      $("#pwEmail").textContent = user.email;
+      $("#newPassword").focus();
+    } else enterApp();
+  }
+
+  function initPasswordForm() {
+    const form = $("#passwordForm");
+    const msg = $("#passwordMsg");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.textContent = "";
+      const p1 = form.elements.password.value;
+      const p2 = form.elements.confirm.value;
+      if (p1.length < 8) { msg.textContent = "كلمة المرور يجب ألا تقل عن 8 أحرف"; return; }
+      if (p1 !== p2) { msg.textContent = "كلمتا المرور غير متطابقتين"; return; }
+      const btn = form.querySelector("button[type=submit]");
+      btn.disabled = true;
+      const { error } = await sb.auth.updateUser({ password: p1 });
+      if (error) {
+        btn.disabled = false;
+        msg.textContent = /same|different/i.test(error.message) ? "اختر كلمة مرور مختلفة عن رمز الدخول الأول"
+          : /weak|short|characters/i.test(error.message) ? "كلمة المرور ضعيفة، اختر كلمة أقوى"
+          : "تعذّر حفظ كلمة المرور، حاول مرة أخرى";
+        return;
+      }
+      const { error: rpcError } = await sb.rpc("mihwar_password_set");
+      btn.disabled = false;
+      if (rpcError) { msg.textContent = "حُفظت كلمة المرور لكن تعذّر إكمال الإعداد، أعد تحميل الصفحة"; return; }
+      form.reset();
+      toast("تم إنشاء كلمة المرور، استخدمها في المرات القادمة", "ok");
+      enterApp();
+    });
+    $("#pwLogout").addEventListener("click", async () => { await sb.auth.signOut(); location.reload(); });
   }
 
   async function init() {
@@ -489,17 +529,20 @@
         msg.textContent = /invalid/i.test(error.message) ? "البريد الإلكتروني أو كلمة المرور غير صحيحة" : "تعذّر تسجيل الدخول، حاول مرة أخرى";
         return;
       }
-      if (!(await checkAdmin(res.user))) {
+      const admin = await checkAdmin(res.user);
+      if (!admin) {
         await sb.auth.signOut();
         msg.textContent = "هذا الحساب ليست لديه صلاحية إدارة الموقع";
         return;
       }
       user = res.user;
-      enterApp();
+      afterLogin(admin);
     });
+    initPasswordForm();
 
     const { data: { session } } = await sb.auth.getSession();
-    if (session && (await checkAdmin(session.user))) { user = session.user; enterApp(); }
+    const admin = session ? await checkAdmin(session.user) : null;
+    if (admin) { user = session.user; afterLogin(admin); }
     else show("authView");
   }
 

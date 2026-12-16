@@ -3,27 +3,27 @@
    ========================================================== */
 
 :root {
-  --navy-950: #07111d;
-  --navy-900: #0b1a2b;
-  --navy-850: #0d1f33;
-  --navy-800: #102438;
-  --navy-700: #17314b;
-  --gold: #c9a45c;
-  --gold-light: #e6cd94;
-  --gold-dark: #9c7a3a;
-  --ivory: #f5f1e8;
-  --text: rgba(245, 241, 232, 0.92);
-  --muted: rgba(245, 241, 232, 0.66);
-  --faint: rgba(245, 241, 232, 0.42);
-  --line: rgba(201, 164, 92, 0.18);
-  --line-soft: rgba(245, 241, 232, 0.08);
+  /* ألوان الشعار: كحلي + فيروزي */
+  --navy-950: #010f22;
+  --navy-900: #021a36;
+  --navy-850: #03213f;
+  --navy-800: #032a51;
+  --navy-700: #04477a;
+  --accent: #02b5ad;
+  --accent-light: #2cd6ca;
+  --accent-dark: #036e6c;
+  --silver: #becacf;
+  --ivory: #f4f8fa;
+  --text: rgba(244, 248, 250, 0.92);
+  --muted: rgba(244, 248, 250, 0.66);
+  --faint: rgba(244, 248, 250, 0.42);
+  --line: rgba(2, 181, 173, 0.18);
+  --line-soft: rgba(244, 248, 250, 0.08);
   --card: rgba(255, 255, 255, 0.03);
   --card-hover: rgba(255, 255, 255, 0.055);
 
   --font-body: "Thmanyah Sans", "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
   --font-display: "Thmanyah Sans", "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
-  --teal: #12b3a6;
-  --brand-navy: #0a3a66;
 
   --radius: 18px;
   --radius-sm: 12px;
@@ -60,9 +60,9 @@ p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 
-::selection { background: var(--gold); color: var(--navy-900); }
+::selection { background: var(--accent); color: var(--navy-900); }
 
-:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; border-radius: 6px; }
 
 .container {
   width: 100%;
@@ -77,7 +77,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   top: -60px;
   z-index: 200;
   padding: 10px 16px;
-  background: var(--gold);
+  background: var(--accent);
   color: var(--navy-900);
   border-radius: 10px;
   font-weight: 500;
@@ -85,8 +85,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .skip-link:focus { top: 16px; }
 
-.gold-text {
-  background: linear-gradient(100deg, var(--gold-dark), var(--gold-light) 45%, var(--gold) 70%, var(--gold-light));
+.accent-text {
+  background: linear-gradient(100deg, var(--accent-dark), var(--accent-light) 45%, var(--accent) 70%, var(--accent-light));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -108,19 +108,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
   white-space: nowrap;
   transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.35s, color 0.35s, border-color 0.35s;
 }
-.btn-gold {
-  background: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--gold-dark));
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent-light), var(--accent) 55%, var(--accent-dark));
   color: var(--navy-950);
-  box-shadow: 0 10px 30px -10px rgba(201, 164, 92, 0.55);
+  box-shadow: 0 10px 30px -10px rgba(2, 181, 173, 0.55);
 }
-.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -12px rgba(201, 164, 92, 0.7); }
+.btn-accent:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -12px rgba(2, 181, 173, 0.7); }
 .btn-ghost {
-  border-color: rgba(245, 241, 232, 0.28);
+  border-color: rgba(244, 248, 250, 0.28);
   color: var(--ivory);
   background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(6px);
 }
-.btn-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent-light); }
 .btn-sm { min-height: 42px; padding: 0 20px; font-size: 15px; }
 .btn-block { width: 100%; }
 
@@ -129,7 +129,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   align-items: center;
   gap: 10px;
   margin-top: 28px;
-  color: var(--gold-light);
+  color: var(--accent-light);
   font-weight: 500;
 }
 .link-arrow::after {
@@ -153,12 +153,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
   content: "";
   position: absolute;
   inset: 0 0 -40px 0;
-  background: linear-gradient(to bottom, rgba(7, 17, 29, 0.6), transparent);
+  background: linear-gradient(to bottom, rgba(1, 15, 34, 0.6), transparent);
   pointer-events: none;
   transition: opacity 0.4s;
 }
 .site-header.is-solid {
-  background: rgba(11, 26, 43, 0.78);
+  background: rgba(2, 26, 54, 0.78);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   border-bottom-color: var(--line-soft);
@@ -178,7 +178,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .brand-text { display: flex; flex-direction: column; line-height: 1.3; }
 .brand-text strong { font-family: var(--font-display); font-size: 18px; color: var(--ivory); }
-.brand-text small { font-size: 12px; color: var(--gold-light); letter-spacing: 0; }
+.brand-text small { font-size: 12px; color: var(--accent-light); letter-spacing: 0; }
 
 .main-nav { display: flex; align-items: center; gap: 4px; }
 .main-nav a {
@@ -232,7 +232,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  background: #0f2236 url("../frames/f_001.webp") center / cover no-repeat;
+  background: #062544 url("../frames/f_001.webp") center / cover no-repeat;
 }
 .stage.is-ready { background-image: none; }
 #introCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -242,8 +242,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(to top, rgba(7, 17, 29, 0.85) 0%, rgba(7, 17, 29, 0.35) 30%, transparent 55%),
-    radial-gradient(ellipse at center, transparent 55%, rgba(7, 17, 29, 0.35) 100%);
+    linear-gradient(to top, rgba(1, 15, 34, 0.85) 0%, rgba(1, 15, 34, 0.35) 30%, transparent 55%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(1, 15, 34, 0.35) 100%);
 }
 
 .load-bar {
@@ -258,7 +258,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: block;
   height: 100%;
   width: 0;
-  background: linear-gradient(to left, var(--gold-light), var(--gold));
+  background: linear-gradient(to left, var(--accent-light), var(--accent));
   transition: width 0.3s;
 }
 .load-bar.is-done { opacity: 0; }
@@ -266,7 +266,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .eyebrow {
   font-size: 14px;
   font-weight: 500;
-  color: var(--gold-light);
+  color: var(--accent-light);
   letter-spacing: 0;
 }
 
@@ -282,9 +282,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .intro-sub {
   display: inline-block;
   padding: 8px 20px;
-  border: 1px solid rgba(201, 164, 92, 0.35);
+  border: 1px solid rgba(2, 181, 173, 0.35);
   border-radius: 999px;
-  background: rgba(7, 17, 29, 0.45);
+  background: rgba(1, 15, 34, 0.45);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--ivory);
@@ -304,14 +304,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   position: relative;
   width: 1px;
   height: 46px;
-  background: rgba(245, 241, 232, 0.2);
+  background: rgba(244, 248, 250, 0.2);
   overflow: hidden;
 }
 .scroll-hint i::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent, var(--gold-light));
+  background: linear-gradient(to bottom, transparent, var(--accent-light));
   animation: hint 2s var(--ease) infinite;
 }
 @keyframes hint {
@@ -348,8 +348,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   opacity: 0;
   visibility: hidden;
   background:
-    radial-gradient(ellipse 60% 50% at 50% 42%, rgba(201, 164, 92, 0.12), transparent 70%),
-    linear-gradient(160deg, rgba(23, 49, 75, 0.35), rgba(7, 17, 29, 0.25));
+    radial-gradient(ellipse 60% 50% at 50% 42%, rgba(2, 181, 173, 0.12), transparent 70%),
+    linear-gradient(160deg, rgba(4, 71, 122, 0.35), rgba(1, 15, 34, 0.25));
   will-change: opacity;
 }
 .screen-glare {
@@ -391,7 +391,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   height: 104px;
   border-radius: 28px;
   margin-bottom: 22px;
-  box-shadow: 0 20px 50px -18px rgba(18, 179, 166, 0.55), 0 0 0 8px rgba(255, 255, 255, 0.06);
+  box-shadow: 0 20px 50px -18px rgba(2, 181, 173, 0.55), 0 0 0 8px rgba(255, 255, 255, 0.06);
 }
 .logo-plate {
   display: grid;
@@ -449,14 +449,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   gap: 10px;
   font-size: 14px;
   font-weight: 500;
-  color: var(--gold);
+  color: var(--accent);
   margin-bottom: 14px;
 }
 .section-eyebrow::before {
   content: "";
   width: 28px;
   height: 1px;
-  background: var(--gold);
+  background: var(--accent);
 }
 .section-title { font-size: clamp(30px, 4vw, 48px); font-weight: 900; line-height: 1.4; }
 .section-desc { margin-top: 18px; color: var(--muted); font-size: 18px; }
@@ -465,8 +465,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* About */
 .about {
   background:
-    radial-gradient(ellipse 50% 60% at 85% 0%, rgba(201, 164, 92, 0.08), transparent 70%),
-    linear-gradient(to bottom, #0f2236 0%, var(--navy-900) 260px);
+    radial-gradient(ellipse 50% 60% at 85% 0%, rgba(2, 181, 173, 0.08), transparent 70%),
+    linear-gradient(to bottom, #062544 0%, var(--navy-900) 260px);
   border-top: 0;
 }
 .about-grid {
@@ -493,7 +493,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   top: 22px;
   font-family: var(--font-display);
   font-size: 15px;
-  color: var(--gold);
+  color: var(--accent);
   opacity: 0.8;
 }
 .value-card h3 { font-size: 20px; margin-bottom: 8px; }
@@ -521,7 +521,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(201, 164, 92, 0.12), transparent 45%);
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(2, 181, 173, 0.12), transparent 45%);
   opacity: 0;
   transition: opacity 0.4s;
   pointer-events: none;
@@ -535,14 +535,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   place-items: center;
   border-radius: 14px;
   border: 1px solid var(--line);
-  background: rgba(201, 164, 92, 0.07);
+  background: rgba(2, 181, 173, 0.07);
   margin-bottom: 22px;
 }
 .service-icon svg, .feature svg, .contact-list svg {
   width: 26px;
   height: 26px;
   fill: none;
-  stroke: var(--gold-light);
+  stroke: var(--accent-light);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -564,7 +564,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--accent);
   opacity: 0.8;
 }
 .service-cta {
@@ -576,7 +576,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   gap: 8px;
   font-size: 15px;
   font-weight: 500;
-  color: var(--gold-light);
+  color: var(--accent-light);
   background: none;
   border: 0;
   cursor: pointer;
@@ -587,7 +587,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Process */
 .process {
   background:
-    radial-gradient(ellipse 60% 70% at 15% 50%, rgba(201, 164, 92, 0.06), transparent 70%),
+    radial-gradient(ellipse 60% 70% at 15% 50%, rgba(2, 181, 173, 0.06), transparent 70%),
     var(--navy-850);
 }
 .process .container { position: relative; }
@@ -607,12 +607,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid var(--gold);
+  border: 1px solid var(--accent);
   background: var(--navy-850);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 20px;
-  color: var(--gold-light);
+  color: var(--accent-light);
   z-index: 1;
   box-shadow: 0 0 0 8px var(--navy-850);
 }
@@ -630,7 +630,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   pointer-events: none;
 }
 .steps::after {
-  background: linear-gradient(to left, var(--gold-light), var(--gold));
+  background: linear-gradient(to left, var(--accent-light), var(--accent));
   transform: scaleX(var(--line));
   transform-origin: right center;
 }
@@ -692,8 +692,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   flex-shrink: 0;
   width: 12px;
   height: 12px;
-  border-right: 1.5px solid var(--gold);
-  border-bottom: 1.5px solid var(--gold);
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
   transform: translateY(-3px) rotate(45deg);
   transition: transform 0.35s var(--ease);
 }
@@ -703,7 +703,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Contact */
 .contact {
   background:
-    radial-gradient(ellipse 50% 60% at 10% 100%, rgba(201, 164, 92, 0.09), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 10% 100%, rgba(2, 181, 173, 0.09), transparent 70%),
     var(--navy-900);
 }
 .contact-grid {
@@ -725,7 +725,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .contact-list svg { flex-shrink: 0; width: 24px; height: 24px; }
 .contact-list small { display: block; font-size: 13px; color: var(--faint); line-height: 1.5; }
 .contact-list a, .contact-list span { font-weight: 500; color: var(--ivory); }
-.contact-list a:hover { color: var(--gold-light); }
+.contact-list a:hover { color: var(--accent-light); }
 
 .contact-form {
   padding: clamp(28px, 4vw, 44px);
@@ -743,9 +743,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   width: 100%;
   min-height: 52px;
   padding: 12px 16px;
-  border: 1px solid rgba(245, 241, 232, 0.12);
+  border: 1px solid rgba(244, 248, 250, 0.12);
   border-radius: var(--radius-sm);
-  background: rgba(7, 17, 29, 0.45);
+  background: rgba(1, 15, 34, 0.45);
   font-size: 16px;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
@@ -753,7 +753,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .field textarea { resize: vertical; min-height: 110px; }
 .field select {
   appearance: none;
-  background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+  background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%);
   background-position: 22px 50%, 16px 50%;
   background-size: 6px 6px;
   background-repeat: no-repeat;
@@ -762,8 +762,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .field input::placeholder, .field textarea::placeholder { color: var(--faint); }
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: none;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 4px rgba(201, 164, 92, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(2, 181, 173, 0.15);
 }
 .field.has-error input, .field.has-error select { border-color: #e07a6b; }
 .field-error { min-height: 0; font-size: 13px; color: #f0a093; }
@@ -785,7 +785,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .footer-brand p { font-size: 15px; color: var(--muted); max-width: 260px; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .footer-nav a { font-size: 15px; color: var(--muted); transition: color 0.3s; }
-.footer-nav a:hover { color: var(--gold-light); }
+.footer-nav a:hover { color: var(--accent-light); }
 .copyright {
   grid-column: 1 / -1;
   padding-top: 24px;
@@ -805,8 +805,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold-light), var(--gold) 60%, var(--gold-dark));
-  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.6), 0 0 0 6px rgba(201, 164, 92, 0.12);
+  background: linear-gradient(135deg, var(--accent-light), var(--accent) 60%, var(--accent-dark));
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.6), 0 0 0 6px rgba(2, 181, 173, 0.12);
   transform: scale(0.6);
   opacity: 0;
   pointer-events: none;
@@ -843,7 +843,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
     align-items: stretch;
     gap: 2px;
     padding: 16px 20px 28px;
-    background: rgba(11, 26, 43, 0.97);
+    background: rgba(2, 26, 54, 0.97);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--line-soft);
     transform: translateY(-12px);
@@ -852,7 +852,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
     transition: opacity 0.35s, transform 0.45s var(--ease), visibility 0.35s;
   }
   .menu-open .main-nav { opacity: 1; transform: none; visibility: visible; }
-  .menu-open .site-header { background: rgba(11, 26, 43, 0.97); }
+  .menu-open .site-header { background: rgba(2, 26, 54, 0.97); }
   .main-nav a { padding: 14px 12px; font-size: 17px; border-radius: 10px; }
   .main-nav .nav-cta-mobile {
     display: block;
@@ -860,7 +860,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
     text-align: center;
     color: var(--navy-950);
     font-weight: 700;
-    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    background: linear-gradient(135deg, var(--accent-light), var(--accent));
   }
 
   .about-grid, .why-grid, .faq-inner, .contact-grid { grid-template-columns: 1fr; }
