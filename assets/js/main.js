@@ -3,86 +3,8 @@
    ========================================================== */
 
 /* ----------------------------------------------------------
-   1) بيانات التواصل — عدّلها هنا فقط
+   1) Helpers
    ---------------------------------------------------------- */
-const CONFIG = {
-  // رقم الهاتف كما يُتصل به (بالصيغة الدولية) وكما يُعرض للزائر
-  phone: "+966500000000",           // TODO: ضع رقم المكتب
-  phoneDisplay: "050 000 0000",     // TODO
-  // رقم واتساب بالصيغة الدولية بدون + أو أصفار بادئة
-  whatsapp: "966500000000",         // TODO
-  email: "info@example.com",        // TODO
-  address: "المدينة — الحي — الشارع", // TODO
-  mapUrl: "https://maps.google.com", // TODO: رابط موقع المكتب على خرائط Google
-  hours: "الأحد – الخميس · ٨:٠٠ ص – ٨:٠٠ م", // TODO
-};
-
-/* ----------------------------------------------------------
-   2) الخدمات — أضف أو عدّل الخدمات هنا
-   ---------------------------------------------------------- */
-const ICONS = {
-  person: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-  building: '<path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/>',
-  team: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/>',
-  plane: '<path d="M10.5 13.5 3 11l1.5-1.5 8 .5 4.5-5a2 2 0 0 1 3 3l-5 4.5.5 8L14 22l-2.5-7.5"/><path d="M7 17l-3 1 1-3"/>',
-  car: '<path d="M5 16V12l2-5h10l2 5v4"/><path d="M3 16h18v3H3zM5 12h14"/><circle cx="7.5" cy="16" r="0.5"/><circle cx="16.5" cy="16" r="0.5"/>',
-  stamp: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>',
-  laptop: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/><path d="m10 9-2 2 2 2M14 9l2 2-2 2"/>',
-  route: '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
-};
-
-const SERVICES = [
-  {
-    icon: "person",
-    title: "خدمات الأفراد والجوازات",
-    desc: "إنجاز معاملات الأفراد والأسرة بسرعة ودون عناء المراجعة.",
-    items: ["إصدار وتجديد الجوازات", "تجديد الهوية والإقامة", "تأشيرات الخروج والعودة"],
-  },
-  {
-    icon: "building",
-    title: "خدمات المنشآت والسجلات",
-    desc: "تأسيس منشأتك ومتابعة سجلاتها وتراخيصها باحترافية.",
-    items: ["إصدار وتجديد السجل التجاري", "الرخص البلدية", "اشتراكات الغرفة التجارية"],
-  },
-  {
-    icon: "team",
-    title: "خدمات العمالة والموارد البشرية",
-    desc: "إدارة ملفات العمالة ومتطلباتها النظامية بدقة.",
-    items: ["نقل الخدمات ورخص العمل", "تحديث بيانات العمالة", "خدمات التأمينات الاجتماعية"],
-  },
-  {
-    icon: "plane",
-    title: "التأشيرات والاستقدام",
-    desc: "متابعة طلبات التأشيرات والاستقدام من التقديم حتى الإصدار.",
-    items: ["تأشيرات العمل والزيارة", "طلبات الاستقدام", "متابعة حالة الطلبات"],
-  },
-  {
-    icon: "car",
-    title: "خدمات المرور",
-    desc: "معاملات المركبات ورخص القيادة في وقت قياسي.",
-    items: ["تجديد رخصة القيادة والاستمارة", "نقل ملكية المركبات", "الاستعلام عن المخالفات"],
-  },
-  {
-    icon: "stamp",
-    title: "التوثيق والترجمة",
-    desc: "توثيق مستنداتك وترجمتها بما يناسب متطلبات الجهات.",
-    items: ["ترجمة الوثائق الرسمية", "تصديق الشهادات والعقود", "إصدار الوكالات"],
-  },
-  {
-    icon: "laptop",
-    title: "الخدمات الإلكترونية",
-    desc: "نساعدك في التعامل مع المنصات الحكومية الإلكترونية.",
-    items: ["إنشاء وتفعيل الحسابات", "تقديم الطلبات الإلكترونية", "الاستعلامات وطباعة الوثائق"],
-  },
-  {
-    icon: "route",
-    title: "تعقيب ومتابعة المعاملات",
-    desc: "نراجع الجهات نيابةً عنك ونتابع معاملتك حتى تكتمل.",
-    items: ["مراجعة الجهات الحكومية", "متابعة المعاملات المتعثرة", "استشارات في الإجراءات"],
-  },
-];
-
-/* ---------------------------------------------------------- */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -90,25 +12,142 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); };
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const escBr = (v) => esc(v).replace(/\n/g, "<br>");
+const get = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
+const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${window.ICONS[name] || window.ICONS.star}</svg>`;
+const toArabicDigits = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+const safeUrl = (u) => (/^(https?:|mailto:|tel:)/i.test(String(u || "").trim()) ? String(u).trim() : "#");
+
+/* Deep-merge saved content over defaults so new fields always have a value */
+function mergeContent(base, over) {
+  if (Array.isArray(base)) return Array.isArray(over) ? over : base;
+  if (base && typeof base === "object") {
+    const out = { ...base };
+    if (over && typeof over === "object") {
+      for (const k of Object.keys(over)) out[k] = k in base ? mergeContent(base[k], over[k]) : over[k];
+    }
+    return out;
+  }
+  return over ?? base;
+}
+
+let CONTENT = window.DEFAULT_CONTENT;
+const CACHE_KEY = "mihwar_content_v1";
+
 /* ----------------------------------------------------------
-   3) Render services + contact info
+   2) Load content from the control panel (Supabase), with cache
    ---------------------------------------------------------- */
-function renderServices() {
-  const grid = $("#servicesGrid");
-  const select = $("#fService");
-  grid.innerHTML = SERVICES.map((s, i) => `
-    <article class="service-card reveal" style="transition-delay:${(i % 4) * 70}ms">
-      <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[s.icon]}</svg></div>
-      <h3>${s.title}</h3>
-      <p>${s.desc}</p>
-      <ul>${s.items.map((it) => `<li>${it}</li>`).join("")}</ul>
-      <button type="button" class="service-cta" data-service="${s.title}">اطلب هذه الخدمة</button>
+async function fetchRemoteContent() {
+  const { SUPABASE_URL, SUPABASE_KEY } = window.SITE_CONFIG || {};
+  if (!SUPABASE_URL || !SUPABASE_KEY) return null;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/site_content?id=eq.1&select=data,updated_at`, {
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    const rows = await res.json();
+    return rows[0] || null;
+  } catch { return null; }
+}
+
+function loadCachedContent() {
+  const { SUPABASE_URL } = window.SITE_CONFIG || {};
+  if (!SUPABASE_URL) return;
+  try {
+    const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+    if (c && c.data) CONTENT = mergeContent(window.DEFAULT_CONTENT, c.data);
+  } catch { /* ignore */ }
+}
+
+/* ----------------------------------------------------------
+   3) Render
+   ---------------------------------------------------------- */
+let revealIO;
+function observeReveals() {
+  $$(".reveal:not(.is-visible)").forEach((el) => {
+    if (revealIO) revealIO.observe(el); else el.classList.add("is-visible");
+  });
+}
+
+function renderContent() {
+  const C = CONTENT;
+
+  $$("[data-c]").forEach((el) => { el.innerHTML = escBr(get(C, el.dataset.c)); });
+
+  $("#heroChips").innerHTML = (C.hero.chips || []).filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join("");
+
+  $("#aboutCards").innerHTML = (C.about.cards || []).map((c, i) => `
+    <article class="value-card reveal">
+      <span class="value-num">${toArabicDigits(String(i + 1).padStart(2, "0"))}</span>
+      <h3>${esc(c.title)}</h3>
+      <p>${escBr(c.text)}</p>
     </article>`).join("");
 
-  select.insertAdjacentHTML("beforeend",
-    SERVICES.map((s) => `<option value="${s.title}">${s.title}</option>`).join("") +
-    '<option value="خدمة أخرى">خدمة أخرى</option>');
+  $("#servicesGrid").innerHTML = (C.services.items || []).map((s, i) => `
+    <article class="service-card reveal" style="transition-delay:${(i % 4) * 70}ms">
+      <div class="service-icon">${icon(s.icon)}</div>
+      <h3>${esc(s.title)}</h3>
+      <p>${escBr(s.desc)}</p>
+      <ul>${(s.points || []).filter(Boolean).map((it) => `<li>${esc(it)}</li>`).join("")}</ul>
+      <button type="button" class="service-cta" data-service="${esc(s.title)}">اطلب هذه الخدمة</button>
+    </article>`).join("");
 
+  const steps = C.process.steps || [];
+  const stepsEl = $("#steps");
+  stepsEl.style.setProperty("--cols", Math.max(1, Math.min(steps.length, 4)));
+  stepsEl.innerHTML = steps.map((s, i) => `
+    <li class="step reveal">
+      <span class="step-num">${toArabicDigits(i + 1)}</span>
+      <h3>${esc(s.title)}</h3>
+      <p>${escBr(s.text)}</p>
+    </li>`).join("");
+
+  $("#features").innerHTML = (C.why.features || []).map((f) => `
+    <article class="feature reveal">
+      ${icon(f.icon)}
+      <h3>${esc(f.title)}</h3>
+      <p>${escBr(f.text)}</p>
+    </article>`).join("");
+
+  $("#faqList").innerHTML = (C.faq.items || []).map((f) => `
+    <details class="faq-item reveal">
+      <summary>${esc(f.q)}</summary>
+      <p>${escBr(f.a)}</p>
+    </details>`).join("");
+
+  const select = $("#fService");
+  const current = select.value;
+  select.innerHTML = '<option value="">اختر الخدمة</option>' +
+    (C.services.items || []).map((s) => `<option value="${esc(s.title)}">${esc(s.title)}</option>`).join("") +
+    '<option value="خدمة أخرى">خدمة أخرى</option>';
+  select.value = current;
+
+  // contact info
+  const ct = C.contact;
+  const wa = `https://wa.me/${String(ct.whatsapp || "").replace(/\D/g, "")}`;
+  const map = {
+    phone: { text: ct.phoneDisplay || ct.phone, href: `tel:${String(ct.phone || "").replace(/[^\d+]/g, "")}` },
+    whatsapp: { text: ct.phoneDisplay || ct.whatsapp, href: wa },
+    email: { text: ct.email, href: `mailto:${ct.email}` },
+    address: { text: ct.address, href: safeUrl(ct.mapUrl) },
+    hours: { text: ct.hours },
+  };
+  $$("[data-contact]").forEach((el) => {
+    const v = map[el.dataset.contact];
+    el.textContent = v.text || "—";
+    if (v.href && el.tagName === "A") el.href = v.href;
+  });
+  $("#waFloat").href = wa;
+  $("#year").textContent = new Date().getFullYear();
+
+  observeReveals();
+}
+
+function initServiceActions() {
+  const grid = $("#servicesGrid");
+  const select = $("#fService");
   grid.addEventListener("click", (e) => {
     const btn = e.target.closest(".service-cta");
     if (!btn) return;
@@ -117,7 +156,6 @@ function renderServices() {
     $("#contact").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
     setTimeout(() => $("#fName").focus({ preventScroll: true }), 700);
   });
-
   grid.addEventListener("pointermove", (e) => {
     const card = e.target.closest(".service-card");
     if (!card) return;
@@ -125,26 +163,6 @@ function renderServices() {
     card.style.setProperty("--mx", `${e.clientX - r.left}px`);
     card.style.setProperty("--my", `${e.clientY - r.top}px`);
   });
-}
-
-function renderContact() {
-  const wa = `https://wa.me/${CONFIG.whatsapp}`;
-  const map = {
-    phone: { text: CONFIG.phoneDisplay, href: `tel:${CONFIG.phone}` },
-    whatsapp: { text: CONFIG.phoneDisplay, href: wa },
-    email: { text: CONFIG.email, href: `mailto:${CONFIG.email}` },
-    address: { text: CONFIG.address, href: CONFIG.mapUrl },
-    hours: { text: CONFIG.hours },
-  };
-  $$("[data-config]").forEach((el) => {
-    const v = map[el.dataset.config];
-    if (!v) return;
-    el.textContent = v.text;
-    if (v.href && el.tagName === "A") el.href = v.href;
-    if (el.dataset.config === "phone" || el.dataset.config === "whatsapp") el.setAttribute("dir", "ltr");
-  });
-  $("#waFloat").href = wa;
-  $("#year").textContent = new Date().getFullYear();
 }
 
 /* ----------------------------------------------------------
@@ -337,12 +355,12 @@ function initChrome() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
   // reveal on view
-  const io = new IntersectionObserver((entries) => {
+  revealIO = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
-      if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
+      if (en.isIntersecting) { en.target.classList.add("is-visible"); revealIO.unobserve(en.target); }
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-  $$(".reveal").forEach((el) => io.observe(el));
+  observeReveals();
 
   // active nav link
   const links = $$("#mainNav a[href^='#']");
@@ -391,15 +409,24 @@ function initForm() {
       message ? `• التفاصيل: ${message}` : "",
     ].filter(Boolean).join("\n");
 
-    window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    const waNum = String(CONTENT.contact.whatsapp || "").replace(/\D/g, "");
+    window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   });
 
   $$("input, select", form).forEach((el) => el.addEventListener("input", () => setError(el)));
 }
 
 /* ---------------------------------------------------------- */
-renderServices();
-renderContact();
+loadCachedContent();
+renderContent();
+initServiceActions();
 initIntro();
 initChrome();
 initForm();
+
+fetchRemoteContent().then((row) => {
+  if (!row || !row.data) return;
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify(row)); } catch { /* ignore */ }
+  CONTENT = mergeContent(window.DEFAULT_CONTENT, row.data);
+  renderContent();
+});
